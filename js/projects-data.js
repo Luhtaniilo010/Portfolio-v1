@@ -240,7 +240,16 @@ window.SITE_DATA = {
       "about": "Greets players when they join the server.",
       "commands": [],
       "cover": "",
-      "shots": [],
+      "shots": [
+        {
+          "src": "img/uploads/kuva-2026-12-23-234245994-9ff15488.png",
+          "label": "Preview"
+        },
+        {
+          "src": "img/uploads/kuva-2026-12-23-234327405-41f6f3be.png",
+          "label": "Preview"
+        }
+      ],
       "github": "https://github.com/Luhtaniilo010",
       "spigot": "",
       "builtbybit": ""
