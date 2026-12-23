@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Admin - Niilo Personal Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700,900" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600" rel="stylesheet">
+    <link href="css/font-awesome.min.css" rel="stylesheet">
+    <link href="css/admin.css" rel="stylesheet">
+</head>
+
+<body>
+<main id="gate">
+    <h1>Admin <span>panel</span></h1>
+    <form id="login">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button class="btn main" type="submit">Log in</button>
+    </form>
+    <div id="setup" hidden>
+        <p>The panel needs a few settings in Vercel before it works. Go to your project, then Settings, then Environment Variables, and add:</p>
+        <ul id="missing"></ul>
+        <p>Redeploy the site after you add them.</p>
+    </div>
+    <p id="gate-msg" role="alert"></p>
+</main>
+
+<div id="app" hidden>
+    <header>
+        <h1>Admin <span>panel</span></h1>
+        <p id="status" role="status"></p>
+        <button class="btn" id="logout" type="button">Log out</button>
+        <button class="btn main" id="publish" type="button" disabled>Publish</button>
+    </header>
+    <div id="cols">
+        <aside>
+            <div id="tabs">
+                <button type="button" data-kind="servers">Servers</button>
+                <button type="button" data-kind="plugins">Plugins</button>
+            </div>
+            <ol id="list"></ol>
+            <button class="btn add" id="add" type="button"></button>
+        </aside>
+        <form id="editor"></form>
+    </div>
+</div>
+
+<script src="js/cover.js"></script>
+<script src="js/admin.js"></script>
+</body>
+
+</html>

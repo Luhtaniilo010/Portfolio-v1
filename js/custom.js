@@ -7,6 +7,7 @@
 
 	function stop_videos() {
 		var video = document.getElementById("video");
+		if (!video) return;
 		if (video.paused !== true && video.ended !== true) {
 			video.pause();
 		}
@@ -38,23 +39,23 @@
 		
 
 		$(".grid figure").on('click', function() {
-			$("#navbar-collapse-toggle").addClass('hide-header');
+			
 		});
 
 		
 		
 
 		$(".nav-close").on('click', function() {
-			$("#navbar-collapse-toggle").removeClass('hide-header');
+			
 		});
 		$(".nav-prev").on('click', function() {
 			if ($('.slideshow ul li:first-child').hasClass('current')) {
-				$("#navbar-collapse-toggle").removeClass('hide-header');
+				
 			}
 		});
 		$(".nav-next").on('click', function() {
 			if ($('.slideshow ul li:last-child').hasClass('current')) {
-				$("#navbar-collapse-toggle").removeClass('hide-header');
+				
 			}
 		});
 
@@ -105,7 +106,7 @@
 		if (e.keyCode === 27) {
 			stop_videos();
 			$('.close-content').click();
-			$("#navbar-collapse-toggle").removeClass('hide-header');
+			
 		}
 		if ((e.keyCode === 37) || (e.keyCode === 39)) {
 			stop_videos();

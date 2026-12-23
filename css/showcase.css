@@ -1,0 +1,183 @@
+/* ---------- Portfolio tiles ---------- */
+.portfolio .grid li { perspective: 900px; }
+
+.portfolio .grid figure.tile {
+  aspect-ratio: 4 / 3;
+  background: #181818;
+  border: 1px solid #252525;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .18s ease-out, border-color .3s, box-shadow .3s;
+  outline: none;
+}
+.portfolio .grid figure.tile:hover,
+.portfolio .grid figure.tile:focus-visible {
+  border-color: var(--c);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .55);
+}
+.tile-px {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  opacity: .85;
+}
+.portfolio .grid figure.tile img {
+  width: 74%;
+  height: 74%;
+  object-fit: contain;
+  border-radius: 0;
+  transform: translate(var(--tx, 0), var(--ty, 0));
+  transition: transform .25s ease-out;
+}
+.portfolio .grid figure.tile:hover img,
+.portfolio .grid figure.tile:focus-visible img {
+  transform: translate(var(--tx, 0), calc(var(--ty, 0px) - 20px)) scale(.94);
+}
+.portfolio .grid figure.tile-cover img { width: 100%; height: 100%; object-fit: cover; }
+.portfolio .grid figure.tile-cover:hover img,
+.portfolio .grid figure.tile-cover:focus-visible img { transform: translate(var(--tx, 0), var(--ty, 0)) scale(1.12); }
+.tile-cover .tile-px { z-index: 1; mix-blend-mode: overlay; opacity: 1; }
+
+.tile-tag {
+  position: absolute;
+  z-index: 2;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  padding: 11px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  background: #111;
+  border-top: 3px solid var(--c);
+  transform: translateY(101%);
+  transition: transform .28s cubic-bezier(.2, .8, .3, 1);
+}
+.tile-tag b { font-weight: 700; text-transform: uppercase; font-size: 16px; }
+.tile-tag i { font: 400 13px 'Open Sans', sans-serif; color: #c4c4c4; }
+.tile:hover .tile-tag,
+.tile:focus-visible .tile-tag { transform: none; }
+
+/* No hover on touch screens, so the name is always there */
+@media (hover: none), (max-width: 991px) {
+  .tile-tag { transform: none; }
+  .portfolio .grid figure.tile:not(.tile-cover) img { margin-bottom: 40px; height: 66%; }
+}
+
+/* ---------- Portfolio popup ---------- */
+@media (min-width: 992px) {
+  .portfolio .slideshow ul > li {
+    width: 780px;
+    height: 680px;
+    max-height: calc(100vh - 60px);
+    margin: calc(max(-340px, -50vh + 30px)) 0 0 -390px;
+  }
+}
+.portfolio .slideshow figure.pop { padding: 0; background: #1a1a1a; scrollbar-color: #444 transparent; scrollbar-width: thin; }
+
+.pop-stage {
+  position: relative;
+  height: 240px;
+  background: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.pop-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; opacity: .6; }
+.portfolio .grid-gallery figure .pop-stage img { position: relative; border-radius: 0; width: auto; max-width: 72%; height: 78%; object-fit: contain; }
+.portfolio .grid-gallery figure .pop-cover .pop-logo {
+  max-width: none; width: 400px; height: 100%; object-fit: cover;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+}
+.portfolio .grid-gallery figure .pop-stage .pop-blur { position: absolute; inset: -20px; width: calc(100% + 40px); max-width: none; height: calc(100% + 40px); object-fit: cover; filter: blur(18px) brightness(.6); }
+.pop-shot { position: absolute; inset: 0; background: #0d0d0d; cursor: zoom-in; }
+.pop-shot[hidden] { display: none; }
+.portfolio .grid-gallery figure .pop-stage .pop-shot img { width: 100%; height: 100%; max-width: none; object-fit: contain; }
+.pop-stage.has-shot, .pop-plugin .pop-stage { height: 340px; }
+.portfolio .grid-gallery figure.pop-plugin .pop-logo { width: 100%; height: 100%; object-fit: contain; -webkit-mask-image: none; mask-image: none; }
+.button-icon img, .portfolio .grid-gallery figure .button-icon img { width: 26px; border-radius: 0; filter: brightness(0) invert(1); }
+.button-soon { border-color: #444 !important; cursor: default; }
+.button-soon:before { display: none; }
+.button-soon .button-icon { background: #333; }
+.button-soon .button-text { color: #a5a5a5 !important; }
+.pop .plugin-links { margin-top: 24px; }
+.portfolio .grid-gallery figure .plugin-links img { width: 21px; height: 21px; border-radius: 0; }
+.portfolio .grid-gallery figure .plugin-links a img[src*="github"] { width: 27px; height: 27px; }
+
+.pop-shots { display: flex; flex-wrap: wrap; gap: 12px; padding: 16px 40px 0; }
+.pop-shots button {
+  padding: 0;
+  width: 132px;
+  background: none;
+  border: 0;
+  color: #b5b5b5;
+  font: 400 12px 'Open Sans', sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.portfolio .grid-gallery figure .pop-shots img { height: 74px; object-fit: cover; border-radius: 4px; border: 2px solid #333; background: #111; margin-bottom: 5px; }
+.portfolio .grid-gallery figure .pop-shots img.is-logo { object-fit: contain; padding: 6px; }
+.portfolio .grid-gallery figure .pop-shots button:hover img { border-color: #777; }
+.portfolio .grid-gallery figure .pop-shots button.on img { border-color: var(--c); }
+.pop-shots button.on { color: #fff; }
+
+.portfolio .slideshow .pop figcaption { padding: 24px 40px 36px; margin: 0; }
+.portfolio .slideshow .pop figcaption h3 { text-align: left; padding: 0 0 8px; color: #fff; }
+.pop-about { font-size: 16px; line-height: 1.7; max-width: 60ch; margin-bottom: 22px; font-weight: 400; }
+.pop-infos { display: flex; flex-wrap: wrap; gap: 14px 44px; padding: 16px 0; border-top: 1px solid #333; border-bottom: 1px solid #333; }
+.pop-info i { color: var(--c); margin-right: 8px; }
+.pop-info span { color: #b5b5b5; font-weight: 400; }
+.pop-info span:after { content: ' :'; margin-right: 6px; }
+.pop-info b { font-weight: 600; }
+.pop h4 { font-size: 18px; font-weight: 600; margin: 26px 0 12px; }
+.pop-work p { position: relative; padding-left: 24px; margin-bottom: 8px; font-weight: 400; }
+.pop-work p:before { content: ''; position: absolute; left: 0; top: 8px; width: 9px; height: 9px; background: var(--c); }
+.pop-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; margin-bottom: 8px; }
+.portfolio .slideshow .pop figcaption .pop-head h3 { margin: 0; }
+.portfolio .slideshow .pop .button { text-decoration: none; }
+
+/* ---------- Projects page ---------- */
+.tag-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 26px; }
+.tag-bar button {
+  background: #2b2a2a; color: #ddd; border: 0; border-radius: 20px; padding: 8px 20px;
+  font: 500 14px 'Poppins', sans-serif; cursor: pointer; transition: background .3s, color .3s;
+}
+.tag-bar button:hover { background: #3a3939; color: #fff; }
+.tag-bar button[aria-pressed="true"] { background: #4169e1; color: #fff; }
+.portfolio .grid figure.tile-wide { aspect-ratio: 16 / 9; }
+.tile-under { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; text-align: left; font-size: 13px; line-height: 24px; height: 24px; overflow: hidden; }
+.tile-under b { font-size: 16px; font-weight: 600; margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile-under span { font: 400 12px/22px 'Open Sans', sans-serif; color: #c4c4c4; border: 1px solid #3a3a3a; border-radius: 12px; padding: 0 10px; white-space: nowrap; }
+.projects .grid li { animation: tile-in .35s ease-out; }
+@keyframes tile-in { from { opacity: 0; } }
+
+.plugin-links { display: flex; gap: 12px; }
+.plugin-links a, .plugin-links span { width: 44px; height: 44px; border-radius: 50%; background: #2b2a2a; display: flex; align-items: center; justify-content: center; transition: background .3s; }
+.plugin-links img { width: 21px; height: 21px; filter: brightness(0) invert(1); }
+.plugin-links a img[src*="github"] { width: 27px; height: 27px; }
+.plugin-links a:hover, .plugin-links a:focus-visible { background: #4169e1; }
+.plugin-links span { background: none; border: 1px dashed #444; }
+.plugin-links span img { opacity: .4; }
+
+@media (max-width: 767px) {
+  .pop-stage, .pop-stage.has-shot, .pop-plugin .pop-stage { height: 220px; margin: 0 -25px; }
+  .pop-shots { padding: 16px 0 0; }
+  .portfolio .slideshow .pop figcaption { padding: 22px 0 30px; }
+  .portfolio .slideshow figure.pop { padding: 62px 25px 25px; }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  .portfolio .slideshow figure.pop { padding: 102px 0 30px; }
+}
+@media (max-width: 991px) {
+  .portfolio .slideshow, .portfolio .slideshow figure.pop { background: #1a1a1a; }
+  #menu { overflow-y: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile *, .projects .grid li { transition: none !important; animation: none !important; }
+}
