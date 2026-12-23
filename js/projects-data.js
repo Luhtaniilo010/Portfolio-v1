@@ -187,7 +187,7 @@ window.SITE_DATA = {
       "madeFor": "",
       "about": "Lets players know when someone mentions their name in chat.",
       "commands": [],
-      "cover": "",
+      "cover": "img/uploads/kuva-2026-12-24-000033864-b68fa622.webp",
       "shots": [],
       "github": "https://github.com/Luhtaniilo010",
       "spigot": "",
