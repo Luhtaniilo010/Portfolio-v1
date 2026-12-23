@@ -28,7 +28,7 @@ window.SITE_DATA = {
       "cover": false,
       "color": "#38b6ff",
       "role": "Developer",
-      "client": "",
+      "client": "SamsungRemote",
       "status": "Active",
       "about": "A survival server built around axes. Every player picks a starter axe with its own ability.",
       "work": [
@@ -41,16 +41,7 @@ window.SITE_DATA = {
         "Paper"
       ],
       "discord": "https://discord.gg/gnZqPE5Jxt",
-      "shots": [
-        {
-          "src": "img/plugins/starter-axes.svg",
-          "label": "Starter Axes"
-        },
-        {
-          "src": "img/plugins/snowfall.svg",
-          "label": "Snow Toggle"
-        }
-      ]
+      "shots": []
     },
     {
       "name": "DawnSMP",
@@ -58,7 +49,7 @@ window.SITE_DATA = {
       "cover": false,
       "color": "#2fa9c4",
       "role": "Developer",
-      "client": "",
+      "client": "Clarx",
       "status": "Active",
       "about": "I build plugins for DawnSMP now and then, and I step in as a helping hand when the harder problems come up.",
       "work": [
@@ -66,8 +57,11 @@ window.SITE_DATA = {
         "Helping solve the most difficult technical problems",
         "Main focus: performance and connection issues"
       ],
-      "stack": [],
-      "discord": "",
+      "stack": [
+        "Java",
+        "Purpur"
+      ],
+      "discord": "https://discord.gg/JZPkJccbN2",
       "shots": []
     },
     {
@@ -75,9 +69,9 @@ window.SITE_DATA = {
       "logo": "img/projects/mythmc.png",
       "cover": false,
       "color": "#b02cff",
-      "role": "Ex Developer",
+      "role": "Developer",
       "client": "Erixoh",
-      "status": "",
+      "status": "Part time",
       "about": "I worked as a developer on MythMC for Erixoh, mostly on smaller plugins and some of the texture pack.",
       "work": [
         "Various small and mid-sized plugins",
@@ -97,7 +91,7 @@ window.SITE_DATA = {
       "color": "#6fb52c",
       "role": "Owner",
       "client": "",
-      "status": "Jul 2026 - Present",
+      "status": "Active",
       "about": "My own RPG survival server. I own it and build both the server and its website.",
       "work": [
         "Running the server as its owner",
@@ -109,7 +103,7 @@ window.SITE_DATA = {
         "HTML",
         "CSS"
       ],
-      "discord": "",
+      "discord": "https://discord.gg/mHNwHSXGSx",
       "shots": []
     },
     {
@@ -119,7 +113,7 @@ window.SITE_DATA = {
       "color": "#8d4fd6",
       "role": "Ex Developer",
       "client": "! Seth",
-      "status": "",
+      "status": "Archived",
       "about": "I worked as a developer on ArcaneMC for Seth.",
       "work": [],
       "stack": [],
@@ -139,7 +133,9 @@ window.SITE_DATA = {
         "Server configuration",
         "Maintenance while the server was running"
       ],
-      "stack": [],
+      "stack": [
+        "YAML"
+      ],
       "discord": "https://discord.gg/UZd8qPfnQ5",
       "shots": []
     },
@@ -150,7 +146,7 @@ window.SITE_DATA = {
       "color": "#8fd12b",
       "role": "Developer",
       "client": "SiloSMP",
-      "status": "",
+      "status": "Archived",
       "about": "I handle configuration and bug fixing for the SiloSMP survival server.",
       "work": [
         "Server and plugin configuration",
