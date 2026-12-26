@@ -253,22 +253,6 @@ window.SITE_DATA = {
       "github": "https://github.com/Luhtaniilo010",
       "spigot": "",
       "builtbybit": ""
-    },
-    {
-      "name": "PulseGuard",
-      "color": "#7ed13c",
-      "icon": "shield",
-      "tags": [
-        "Utility"
-      ],
-      "madeFor": "",
-      "about": "Full write-up coming soon.",
-      "commands": [],
-      "cover": "",
-      "shots": [],
-      "github": "https://github.com/Luhtaniilo010",
-      "spigot": "",
-      "builtbybit": ""
     }
   ]
 };
